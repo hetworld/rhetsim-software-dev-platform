@@ -1,0 +1,37 @@
+# SDK layout
+
+```text
+rhetsim-<instance>-env<env-version>-sdk-<scenario>-v<sdk-version>/
+├── README.md
+├── manifest.json          # env/sdk versions, components, checksums, provenance
+├── bin/rhetsim-cli        # downloaded host simulator binary
+├── toolchain/sysroot/     # cross toolchain/sysroot (musl-gcc)
+├── env/                   # env definitions from the env asset
+├── scripts/               # build recipes from the env asset
+├── tools/                  # optional maintainer recipes
+├── platforms/             # rhetsim reference platform manifests and DTBs
+├── run.sh                 # sets RHETSIM_CLI/RHETSIM_SRC, execs build.sh
+├── build.sh               # env command entry (fetch/create/build/...)
+└── scenarios/<scenario>/  # scenario source, makefile and init overlay
+```
+
+## Run and build
+
+```bash
+./run.sh create riscv-virt
+./run.sh build riscv-virt
+```
+
+`run.sh` points `RHETSIM_CLI` at the bundled simulator and `RHETSIM_SRC` at
+the SDK root (reference platforms), so no simulator source tree is needed.
+
+## Compile a scenario
+
+```bash
+export PATH="$PWD/toolchain/sysroot/bin:$PATH"
+make -C scenarios/hello CC="$PWD/toolchain/sysroot/bin/musl-gcc" \
+    SDK_ROOT="$PWD"
+```
+
+Kernel and rootfs images are built by the scenario from the env pins; the SDK
+does not ship prebuilt images.
