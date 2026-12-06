@@ -33,6 +33,8 @@
       "type": "object",
       "additionalProperties": {"type": "string"}
     },
+    "copyright": {"type": "string"},
+    "community": {"type": "string"},
     "source_availability": {"type": "string"}
   }
 }

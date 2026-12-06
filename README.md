@@ -150,6 +150,7 @@ software/                 optional guest software from the env (e.g. NPU KMD)
 platforms/                rhetsim reference manifests and DTBs
 scenarios/<scenario>/     scenario source, makefile and init overlay
 run.sh  build.sh          bundle entry (sets RHETSIM_CLI/RHETSIM_SRC)
+LICENSE  NOTICE           Apache-2.0 text and copyright/community attribution
 manifest.json             versions, components, checksums, provenance
 ```
 
@@ -194,7 +195,12 @@ logs/             local loop evidence (gitignored)
 ## Documentation
 
 - [`docs/layout.md`](docs/layout.md) — SDK bundle and repository entry contract.
-- [`schemas/sdk-manifest.schema.json`](schemas/sdk-manifest.schema.json) —
+- [`schemas/manifest.schema.json`](schemas/manifest.schema.json) —
   SDK manifest schema.
 - `rhetsim-dev-platform` — env definitions, release assets and build
   documentation.
+
+## License
+
+Apache-2.0. Copyright 2026 OpenFunTech. RhetSim is developed in the
+[HetWorld Community](https://github.com/hetworld); see [NOTICE](./NOTICE).

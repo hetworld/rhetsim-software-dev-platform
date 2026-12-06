@@ -72,6 +72,8 @@ cp -a "$env_root/platforms" "$pkg/platforms"
 cp -f "$env_root/run.sh" "$pkg/build.sh"
 mkdir -p "$pkg/scenarios"
 cp -a "$ROOT/scenarios/$SCENARIO" "$pkg/scenarios/$SCENARIO"
+cp -f "$ROOT/LICENSE" "$pkg/LICENSE"
+cp -f "$ROOT/NOTICE" "$pkg/NOTICE"
 
 cat >"$pkg/run.sh" <<'EOF'
 #!/usr/bin/env bash
@@ -93,6 +95,8 @@ cat >"$pkg/README.md" <<EOF
 - scenario: \`$SCENARIO\`
 - rhetsim commit: \`$rhetsim_commit\`
 - dev-platform commit: \`$dev_platform_commit\`
+- license: Apache-2.0 (Copyright 2026 OpenFunTech; HetWorld Community)
+- attribution: see NOTICE
 
 The bundle contains the simulator binary, the cross toolchain/sysroot, the env
 definitions and build recipes, reference platforms and the scenario source.

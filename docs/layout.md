@@ -13,6 +13,8 @@ A packaged SDK bundle has its own `run.sh` below, which is different: it sets
 ```text
 rhetsim-<instance>-env<env-version>-sdk-<scenario>-v<sdk-version>/
 ├── README.md
+├── LICENSE                # Apache-2.0 text
+├── NOTICE                 # copyright and community attribution
 ├── manifest.json          # env/sdk versions, components, checksums, provenance
 ├── bin/rhetsim-cli        # downloaded host simulator binary
 ├── toolchain/sysroot/     # cross toolchain/sysroot (musl-gcc)
