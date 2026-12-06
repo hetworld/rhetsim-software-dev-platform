@@ -70,6 +70,7 @@ if [ -d "$env_root/software" ]; then
 fi
 cp -a "$env_root/platforms" "$pkg/platforms"
 cp -f "$env_root/run.sh" "$pkg/build.sh"
+mkdir -p "$pkg/scenarios"
 cp -a "$ROOT/scenarios/$SCENARIO" "$pkg/scenarios/$SCENARIO"
 
 cat >"$pkg/run.sh" <<'EOF'
