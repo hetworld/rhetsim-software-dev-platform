@@ -27,12 +27,31 @@ dist/           packaged SDK bundles (gitignored)
 logs/           local loop evidence (gitignored)
 ```
 
+## Command entry
+
+`./run.sh` is a thin dispatcher over `scripts/`:
+
+```bash
+./run.sh help
+./run.sh fetch --rhetsim-tarball PATH --env-tarball PATH
+./run.sh env
+./run.sh scenario --scenario hello
+./run.sh package --sdk-version 0.0.1
+./run.sh publish
+./run.sh test          # local release loop
+```
+
+Each command passes its arguments to the underlying script; use
+`./run.sh <command> --help` for details. This repository-level entry is
+separate from the `run.sh` inside a packaged SDK bundle, which sets
+`RHETSIM_CLI`/`RHETSIM_SRC` and execs the env-provided `build.sh`.
+
 ## Local loop
 
 The local loop runs entirely offline from locally produced release assets:
 
 ```bash
-./scripts/tests/local-loop.sh \
+./run.sh test \
   --rhetsim-tarball /path/to/rhetsim-cli-0.3.0-x86_64.tar.gz \
   --env-tarball /path/to/rhetsim-sdk-env-0.3.0.tar.gz
 ```
