@@ -49,7 +49,7 @@ software (OpenSBI/Linux/initramfs) around the downloaded binary.
   --rhetsim-tarball /path/to/rhetsim-cli-0.3.0-x86_64.tar.gz \
   --env-tarball /path/to/rhetsim-sdk-env-0.3.0.tar.gz
 
-./run.sh env                         # build the SDK development environment
+./run.sh build                       # build the SDK components/environment
 ./run.sh scenario --scenario hello   # compile, boot and verify the scenario
 ./run.sh package --sdk-version 0.0.1 # package the scenario SDK
 ./run.sh publish                     # dry-run the GitHub release
@@ -66,7 +66,7 @@ through, and `./run.sh <command> --help` shows the underlying usage.
 | Command | Script | Purpose |
 |---|---|---|
 | `fetch` | `scripts/fetch-release.sh` | verify and extract the CLI/env assets |
-| `env` (`build-env`) | `scripts/build-env.sh` | build the SDK development environment |
+| `build` (`env`) | `scripts/build-env.sh` | build the SDK components/environment |
 | `scenario` (`build-scenario`) | `scripts/build-scenario.sh` | compile and boot a scenario |
 | `package` | `scripts/package-sdk.sh` | package the scenario SDK |
 | `publish` | `scripts/publish-sdk.sh` | dry-run the SDK release |
@@ -81,10 +81,11 @@ env-provided `build.sh`.
 - **fetch**: reads the `.sha256` files, verifies the archives and manifests,
   extracts them under `inputs/`, and writes `inputs/release.json` (versions,
   commits, build ids, roots).
-- **env**: extracts the env asset to `work/env-<version>/`, links the source
-  and shared caches, creates the `riscv-virt` instance, and runs the env
-  `run.sh build` with `RHETSIM_CLI` pointing at the downloaded simulator.
-  The selected musl sysroot and instance paths are recorded in `state.json`.
+- **build** (`env`): extracts the env asset to `work/env-<version>/`, links
+  the source and shared caches, creates the `riscv-virt` instance, and runs
+  the env `run.sh build` with `RHETSIM_CLI` pointing at the downloaded
+  simulator. The selected musl sysroot and instance paths are recorded in
+  `state.json`.
 - **scenario**: compiles `scenarios/<scenario>` with the sysroot's
   `musl-gcc`, overlays `/init` plus the binary onto the env initramfs, boots
   with the downloaded CLI, and requires `hello from rhetsim sdk`,

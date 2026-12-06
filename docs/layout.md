@@ -1,8 +1,10 @@
 # SDK layout
 
 The repository has a top-level `./run.sh` for the development workflow
-(`fetch`, `env`, `scenario`, `package`, `publish`, `test`); it dispatches to
-`scripts/` and passes arguments through.
+(`fetch`, `build`/`env`, `scenario`, `package`, `publish`, `test`); it
+dispatches to `scripts/` and passes arguments through. `build` accepts an
+optional positional instance name, matching the dev-platform entry
+(`./run.sh build riscv-virt`).
 
 A packaged SDK bundle has its own `run.sh` below, which is different: it sets
 `RHETSIM_CLI`/`RHETSIM_SRC` and execs the env-provided `build.sh`.
