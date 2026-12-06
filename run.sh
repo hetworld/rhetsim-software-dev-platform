@@ -14,9 +14,10 @@ usage: ./run.sh <command> [args]
 
 Commands:
   fetch [opts]      fetch and verify the rhetsim-cli and env release assets
-  build [<instance>] [opts]
-                    build the SDK components/environment from the env asset
-                    (alias: env)
+  build [<instance> [<component>]] [opts]
+                    build the SDK components/environment; no component or
+                    `all` builds everything, otherwise see `components`
+  components        list buildable/provided components
   scenario [opts]   compile and boot a scenario
   package [opts]    package the scenario SDK
   publish [opts]    dry-run publication of the packaged SDK
@@ -28,6 +29,8 @@ Examples:
   ./run.sh fetch --rhetsim-tarball PATH --env-tarball PATH
   ./run.sh build
   ./run.sh build riscv-virt
+  ./run.sh build riscv-virt kernel
+  ./run.sh components
   ./run.sh scenario --scenario hello
   ./run.sh package --sdk-version 0.0.1
   ./run.sh test --rhetsim-tarball PATH --env-tarball PATH
@@ -47,12 +50,38 @@ case "$cmd" in
         exec "$ROOT/scripts/fetch-release.sh" "$@"
         ;;
     build|env|build-env)
-        if [ -n "${1:-}" ] && [[ "$1" != -* ]]; then
+        if [ "${1:-}" = "--list" ] || [ "${1:-}" = "list" ]; then
+            exec "$ROOT/scripts/build-component.sh" --list
+        fi
+        instance=""
+        component=""
+        if [ $# -gt 0 ] && [[ "$1" != -* ]]; then
             instance="$1"
             shift
-            exec "$ROOT/scripts/build-env.sh" --instance "$instance" "$@"
+            case "$instance" in
+                all|simulator|opensbi|kernel|initramfs|toolchain|scenario)
+                    component="$instance"
+                    instance=""
+                    ;;
+                *)
+                    if [ $# -gt 0 ] && [[ "$1" != -* ]]; then
+                        component="$1"
+                        shift
+                    fi
+                    ;;
+            esac
         fi
-        exec "$ROOT/scripts/build-env.sh" "$@"
+        if [ -z "$component" ] || [ "$component" = "all" ]; then
+            args=()
+            [ -n "$instance" ] && args+=(--instance "$instance")
+            exec "$ROOT/scripts/build-env.sh" "${args[@]}" "$@"
+        fi
+        args=()
+        [ -n "$instance" ] && args+=(--instance "$instance")
+        exec "$ROOT/scripts/build-component.sh" "$component" "${args[@]}" "$@"
+        ;;
+    components|list-components)
+        exec "$ROOT/scripts/build-component.sh" --list
         ;;
     scenario|build-scenario)
         exec "$ROOT/scripts/build-scenario.sh" "$@"

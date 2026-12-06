@@ -50,6 +50,8 @@ software (OpenSBI/Linux/initramfs) around the downloaded binary.
   --env-tarball /path/to/rhetsim-sdk-env-0.3.0.tar.gz
 
 ./run.sh build                       # build the SDK components/environment
+./run.sh components                  # list buildable/provided components
+./run.sh build riscv-virt kernel     # rebuild one component only
 ./run.sh scenario --scenario hello   # compile, boot and verify the scenario
 ./run.sh package --sdk-version 0.0.1 # package the scenario SDK
 ./run.sh publish                     # dry-run the GitHub release
@@ -66,7 +68,8 @@ through, and `./run.sh <command> --help` shows the underlying usage.
 | Command | Script | Purpose |
 |---|---|---|
 | `fetch` | `scripts/fetch-release.sh` | verify and extract the CLI/env assets |
-| `build` (`env`) | `scripts/build-env.sh` | build the SDK components/environment |
+| `build [<instance> [<component>]]` | `scripts/build-component.sh` / `scripts/build-env.sh` | build all or one component |
+| `components` | `scripts/build-component.sh --list` | list buildable/provided components |
 | `scenario` (`build-scenario`) | `scripts/build-scenario.sh` | compile and boot a scenario |
 | `package` | `scripts/package-sdk.sh` | package the scenario SDK |
 | `publish` | `scripts/publish-sdk.sh` | dry-run the SDK release |
@@ -76,6 +79,25 @@ This repository-level entry is separate from the `run.sh` inside a packaged
 SDK bundle: the bundle's entry sets `RHETSIM_CLI`/`RHETSIM_SRC` and execs the
 env-provided `build.sh`.
 
+## Components
+
+`./run.sh components` (or `./run.sh build --list`) prints the catalog:
+
+| Component | Kind | Product |
+|---|---|---|
+| `all` | build | whole env: CLI, OpenSBI, Image, initramfs |
+| `simulator` | downloaded | `inputs/<cli>/rhetsim-cli` (not built here) |
+| `opensbi` | build | `<instance>/bin/fw_jump.bin` (riscv-virt) |
+| `kernel` | build | `<instance>/bin/Image` |
+| `initramfs` | staged | `<instance>/bin/initramfs.cpio` (prebuilt + NPU overlay) |
+| `toolchain` | provided | `<env>/toolchain/sysroot` (shared cache) |
+| `scenario` | separate | built by `./run.sh scenario` |
+
+`kernel` and `opensbi` rebuild through the env's own scripts and
+content-addressed caches. They do not relink the instance; run
+`./run.sh build <instance> all` afterwards to install the new artifact.
+`simulator`, `toolchain` and `initramfs` are verified/reported, not compiled.
+
 ## What each step does
 
 - **fetch**: reads the `.sha256` files, verifies the archives and manifests,
@@ -84,8 +106,9 @@ env-provided `build.sh`.
 - **build** (`env`): extracts the env asset to `work/env-<version>/`, links
   the source and shared caches, creates the `riscv-virt` instance, and runs
   the env `run.sh build` with `RHETSIM_CLI` pointing at the downloaded
-  simulator. The selected musl sysroot and instance paths are recorded in
-  `state.json`.
+  simulator. An optional second positional selects one component from the
+  catalog (`kernel`, `opensbi`, ...). The selected musl sysroot and instance
+  paths are recorded in `state.json`.
 - **scenario**: compiles `scenarios/<scenario>` with the sysroot's
   `musl-gcc`, overlays `/init` plus the binary onto the env initramfs, boots
   with the downloaded CLI, and requires `hello from rhetsim sdk`,
