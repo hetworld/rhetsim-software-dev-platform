@@ -122,7 +122,7 @@ PY
             --batch --steps 4000000000 >"$extract/boot.log" 2>&1
         grep -aq "hello from rhetsim sdk" "$extract/boot.log"
         grep -aq "RHETSIM_SCENARIO_OK" "$extract/boot.log"
-        grep -aq "RHETSIM_INIT_OK" "$extract/boot.log"
+        grep -aq "guest poweroff requested" "$extract/boot.log"
     ' _ "$archive" "$extract" "$ROOT" \
         "$WORK_DIR/env-$version/workspace/instances/$instance" \
         "$WORK_DIR/env-$version/scenario-hello/initrd.cpio"

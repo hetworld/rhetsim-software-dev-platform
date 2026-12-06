@@ -1,4 +1,4 @@
 #!/bin/sh
 /hello
 echo RHETSIM_SCENARIO_OK
-echo RHETSIM_INIT_OK
+poweroff -f

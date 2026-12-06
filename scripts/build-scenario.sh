@@ -68,6 +68,6 @@ if ! grep -aq 'hello from rhetsim sdk' "$work/boot.log"; then
 fi
 grep -aq 'RHETSIM_SCENARIO_OK' "$work/boot.log" ||
     die "guest did not signal scenario completion"
-grep -aq 'RHETSIM_INIT_OK' "$work/boot.log" ||
-    die "guest did not reach the init marker"
-log "scenario $SCENARIO booted: $work/boot.log"
+grep -aq 'guest poweroff requested' "$work/boot.log" ||
+    die "guest did not power off through the test finisher"
+log "scenario $SCENARIO booted and powered off: $work/boot.log"
